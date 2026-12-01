@@ -36,9 +36,10 @@ bash install.sh
 Example:
 
 ```bash
-TERMUX LINUX INSTALLER
-Install a Linux distro (CLI) on Android via Termux + proot-distro.
-------------------------------------------------------------------------------
+╭──────────────────────────────────────────────────────────╮
+│  🐧  TERMUX LINUX INSTALLER                              │
+│  Run Linux CLI distros on Android via proot-distro       │
+╰──────────────────────────────────────────────────────────╯
 Usage:
   bash install.sh              # interactive menu
   bash install.sh ubuntu       # install a specific distro directly

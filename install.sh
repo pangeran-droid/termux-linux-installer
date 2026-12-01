@@ -24,8 +24,36 @@ source "$SCRIPT_DIR/lib/termux.sh"
 # shellcheck source=lib/distro.sh
 source "$SCRIPT_DIR/lib/distro.sh"
 
+if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
+  C_RESET=$'\033[0m'
+  C_BOLD=$'\033[1m'
+  C_CYAN=$'\033[38;5;45m'
+  C_GREEN=$'\033[38;5;48m'
+  C_YELLOW=$'\033[38;5;220m'
+  C_GRAY=$'\033[38;5;244m'
+else
+  C_RESET="" C_BOLD="" C_CYAN="" C_GREEN="" C_YELLOW="" C_GRAY=""
+fi
+
+show_banner() {
+  cat <<EOF
+${C_CYAN}${C_BOLD}╭──────────────────────────────────────────────────────────╮
+│  🐧  TERMUX LINUX INSTALLER                              │
+│  ${C_RESET}${C_GRAY}Run Linux CLI distros on Android via proot-distro${C_CYAN}${C_BOLD}       │
+╰──────────────────────────────────────────────────────────╯${C_RESET}
+EOF
+}
+
 usage() {
-  sed -n '3,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,2\}//'
+  show_banner
+  cat <<EOF
+${C_BOLD}${C_YELLOW}Usage:${C_RESET}
+  ${C_GREEN}bash install.sh${C_RESET}              ${C_GRAY}# interactive menu${C_RESET}
+  ${C_GREEN}bash install.sh ubuntu${C_RESET}       ${C_GRAY}# install a specific distro directly${C_RESET}
+  ${C_GREEN}bash install.sh -y debian${C_RESET}    ${C_GRAY}# install without confirmation${C_RESET}
+  ${C_GREEN}bash install.sh --list${C_RESET}       ${C_GRAY}# list available distros${C_RESET}
+  ${C_GREEN}bash install.sh --help${C_RESET}       ${C_GRAY}# show this help message${C_RESET}
+EOF
 }
 
 main() {
