@@ -8,6 +8,8 @@
 #   guest_setup   (required) function; runs INSIDE the distro as root
 #                          (must be self-contained: cannot use host variables/functions)
 
+: "${DISTRO_DIR:=$(cd "$(dirname "${BASH_SOURCE[0]}")/../distros" && pwd)}"
+
 DISTRO_ID=""
 DISTRO_NAME=""
 DISTRO_DESC=""
