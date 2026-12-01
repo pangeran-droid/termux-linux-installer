@@ -5,6 +5,7 @@
 #   DISTRO_NAME   (required) display name
 #   DISTRO_DESC   (optional) brief description for the menu
 #   distro_prepare (optional) function; runs in Termux after the rootfs is installed
+#   distro_install (optional) function; runs in Termux to install a custom rootfs
 #   guest_setup   (required) function; runs INSIDE the distro as root
 #                          (must be self-contained: cannot use host variables/functions)
 
@@ -77,7 +78,7 @@ load_distro() {
   file="$DISTRO_DIR/$id.sh"
   [[ -f "$file" ]] || die "Distro '$id' not found. See list: bash install.sh --list"
 
-  unset -f distro_prepare guest_setup
+  unset -f distro_prepare distro_install guest_setup
   DISTRO_NAME=""
   DISTRO_DESC=""
   # shellcheck source=/dev/null
@@ -108,7 +109,11 @@ install_rootfs() {
     log_warn "$DISTRO_NAME already installed, download step skipped."
   else
     log_info "Downloading and installing $DISTRO_NAME..."
-    proot-distro install "$DISTRO_ID" || die "Installation of $DISTRO_NAME failed."
+    if declare -F distro_install >/dev/null; then
+      distro_install "$DISTRO_ID" || die "Installation of $DISTRO_NAME failed."
+    else
+      proot-distro install "$DISTRO_ID" || die "Installation of $DISTRO_NAME failed."
+    fi
   fi
 }
 

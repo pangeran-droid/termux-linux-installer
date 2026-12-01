@@ -1,6 +1,6 @@
-# Contribution Guide
+# Contributing to TUX-DROID
 
-Thank you for your interest in contributing!
+Thanks for helping improve TUX-DROID! Contributions of all sizes are welcome, including bug fixes, features, distribution support, and documentation.
 
 ## Submitting a contribution
 
@@ -8,12 +8,12 @@ Thank you for your interest in contributing!
 2. Clone your fork and create a branch:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/termux-linux-installer.git
-   cd termux-linux-installer
+   git clone https://github.com/YOUR-USERNAME/tux-droid.git
+   cd tux-droid
    git switch -c describe-your-change
    ```
 
-3. Make your changes, then run the relevant checks described below.
+3. Make focused changes and run the relevant checks described below.
 4. Commit and push your branch:
 
    ```bash
@@ -22,11 +22,11 @@ Thank you for your interest in contributing!
    git push -u origin describe-your-change
    ```
 
-5. Open a pull request from your fork's branch to this repository's default branch. Describe what changed and include the checks or tests you ran.
+5. Open a pull request from your fork's branch to this repository's default branch. Explain the change and include the checks or tests you ran.
 
 ## Ways to contribute
 
-Contributions are welcome in many forms, including bug fixes, new features, improvements to existing distros, and documentation updates.
+You can contribute by fixing bugs, adding features or distribution support, improving existing distro setup, and updating documentation.
 
 For any contribution:
 
@@ -36,13 +36,18 @@ For any contribution:
 
 ## Adding a new distribution
 
-1. Ensure the distribution is available in `proot-distro` (`proot-distro list`). The filename must match the alias found there; for example, `distros/fedora.sh`.
+1. For a standard plugin, check that the distribution is available in `proot-distro` (`proot-distro list`) and name the file after its alias, such as `distros/fedora.sh`. For a custom rootfs, use `distro_install` as described below.
 2. Create a file using the following format:
 
    ```bash
    # shellcheck shell=bash disable=SC2034
    DISTRO_NAME="Fedora"
    DISTRO_DESC="A brief description for the menu"
+
+   # Optional: installs a custom rootfs in Termux before setup
+   distro_install() {
+     :
+   }
 
    # Optional: runs in Termux after the rootfs is installed
    distro_prepare() {
@@ -55,9 +60,10 @@ For any contribution:
    }
    ```
 
-3. `guest_setup` must be **self-contained**: its contents are passed directly into the distribution, so it cannot reference variables or functions from the Termux environment.
-4. The menu will automatically load the new file; there is no need to modify `install.sh`.
-5. Add the distribution to the table in `README.md`.
+3. `distro_install`, if needed, runs in Termux instead of the default `proot-distro install <alias>` step. Keep host-side rootfs installation logic there.
+4. `guest_setup` must be **self-contained**: it runs inside the distribution as root and cannot reference variables or functions from the Termux environment.
+5. The menu will automatically load the new file; there is no need to modify `install.sh`.
+6. Add the distribution to the table in `README.md`.
 
 ## Coding Rules
 

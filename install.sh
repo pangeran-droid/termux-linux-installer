@@ -36,16 +36,20 @@ else
 fi
 
 show_banner() {
-  cat <<EOF
-${C_CYAN}${C_BOLD}╭──────────────────────────────────────────────────────────╮
-│  🐧  TERMUX LINUX INSTALLER                              │
-│  ${C_RESET}${C_GRAY}Run Linux CLI distros on Android via proot-distro${C_CYAN}${C_BOLD}       │
-╰──────────────────────────────────────────────────────────╯${C_RESET}
+  printf '%b' "${C_CYAN}${C_BOLD}"
+  cat <<'EOF'
+
+██████ ██  ██ ██  ██   ████▄  █████▄  ▄████▄ ██ ████▄
+  ██   ██  ██  ████    ██  ██ ██▄▄██▄ ██  ██ ██ ██  ██
+  ██   ▀████▀ ██  ██   ████▀  ██   ██ ▀████▀ ██ ████▀
+
 EOF
+  printf '%b\n' "  ${C_CYAN}${C_BOLD}TUX-DROID${C_RESET} ${C_GRAY}— Termux Linux Installer${C_RESET}"
+  printf '%b\n' "  ${C_GRAY}Install and run Linux distros on Android with proot-distro${C_RESET}"
+  printf '\n'
 }
 
 usage() {
-  show_banner
   cat <<EOF
 ${C_BOLD}${C_YELLOW}Usage:${C_RESET}
   ${C_GREEN}bash install.sh${C_RESET}              ${C_GRAY}# interactive menu${C_RESET}
@@ -57,6 +61,7 @@ EOF
 }
 
 main() {
+  show_banner
   local target=""
 
   while [[ $# -gt 0 ]]; do
